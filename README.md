@@ -79,37 +79,32 @@ The browser scrubs it and the user sees the highlighted spans, fixes anything mi
 
 ## cloud resources
 
-EC2 instance: Runs the app, database, and vLLM together. The model would run on whatever laptop the user has, and there would be no shared accounts.
-Private network / security groups: Keeps the database and vLLM off the public internet. Prevents public from querying the model or the data directly.
-Database volume: Saved results survive restarts preventing results from vanishing with the process, or living on one person's machine.
-vLLM server: Serves the HuggingFaceTB / SmolLM2-135M-Instruct model for our mock "inference" work, which will just be condensing the patient diagnosis or form.
+Two EC2s in one VPC. Public edge host: nginx (React static + `/api` reverse proxy) — this is what the internet gateway hits. Private app host: FastAPI, MySQL, and vLLM. Browser NER runs on the user's device.
+Private network / security groups: only nginx can reach the API; MySQL and vLLM stay off the public internet.
+Database volume: saved results survive restarts.
+vLLM server: `HuggingFaceTB/SmolLM2-135M-Instruct` for condensing scrubbed discharge text.
 
 ## architecture
 
+See [architecture.md](architecture.md) for the two-machine layout. Short version:
+
 ```
- Browser (user's device)
- ┌───────────────────────────────┐
- │ React app                     │
- │  - regex + scrubber mode      │   raw text never leaves here
- │  - review screen              │
- └──────────────┬────────────────┘
-                │ HTTPS POST with the scrubbed text only
-                ▼
- ┌──────────────────────────────────────────────┐
- │ EC2's in a VPC (docker compose)              │
- │                                              │
- │  app  (FastAPI) <-- the only public service  │
- │   │  auth, sessions, ownership checks        │
- │   ├──► mySQL db    (private network)         │
- │   └──► vllm  (private network)               │
- │         SmolLM2-135M-Instruct                │
- └──────────────────────────────────────────────┘
+ Browser
+  │  HTTPS
+  ▼
+ nginx (public EC2)  →  static React
+                     →  /api  →  FastAPI (private EC2)
+                                   ├── MySQL
+                                   └── vLLM (SmolLM2)
 ```
+
+Raw text never leaves the browser. Only scrubbed text goes to the API.
 
 ## stack
 
-- Backend: Python, FastAPI, SQLAlchemy, argon2 for password hashing
-- Frontend: React + TypeScript (Vite), built and served as static files by FastAPI
+- Backend: Python, FastAPI, pymysql, argon2 for password hashing
+- Frontend: React + TypeScript (Vite), served by nginx
+- Edge: nginx (static files + reverse proxy to the API)
 - Database: MySQL
 - Model: `HuggingFaceTB/SmolLM2-135M-Instruct` served with vLLM
 - Browser scrubber: regex rules plus a small NER model
@@ -118,7 +113,7 @@ vLLM server: Serves the HuggingFaceTB / SmolLM2-135M-Instruct model for our mock
 
 The identifier scrubber runs in the browser: `OpenMed/OpenMed-PII-ClinicalE5-Small-33M-v1-onnx-android` (ONNX, 33M parameters) via Transformers.js, as a token classifier, with a regex layer alongside it. The server-side model is separate `HuggingFaceTB/SmolLM2-135M-Instruct` on vLLM and only ever sees scrubbed text.
 
-Weights download once per browser and stay in the browser cache; later visits load from cache (no download) but still will take a few seconds to start in memory. A fresh download happens on a new device or browser, after clearing site data, in a private window, or if the browser evicts the cache (hard refsh).
+Weights download once per browser and stay in the browser cache; later visits load from cache (no download) but still will take a few seconds to start in memory. A fresh download happens on a new device or browser, after clearing site data, in a private window, or if the browser evicts the cache (hard refresh).
 
 The model will load in a Web Worker right after login (users must complete auth to use service) so it is ready when the user pastes text. The Scrub button stays disabled until then, and a clear message shows if the browser cannot run it.
 

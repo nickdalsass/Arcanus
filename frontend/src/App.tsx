@@ -1,15 +1,15 @@
 const bubbles = [
-  { size: 10, top: '12%', left: '8%', duration: 18, delay: 0, path: 'a' },
-  { size: 18, top: '22%', left: '78%', duration: 22, delay: 2, path: 'b' },
-  { size: 14, top: '68%', left: '12%', duration: 20, delay: 4, path: 'c' },
-  { size: 26, top: '74%', left: '82%', duration: 24, delay: 1, path: 'a' },
-  { size: 12, top: '40%', left: '6%', duration: 16, delay: 3, path: 'b' },
-  { size: 20, top: '16%', left: '52%', duration: 26, delay: 5, path: 'c' },
-  { size: 8, top: '58%', left: '90%', duration: 14, delay: 1.5, path: 'a' },
-  { size: 16, top: '88%', left: '42%', duration: 19, delay: 2.5, path: 'b' },
-  { size: 11, top: '34%', left: '88%', duration: 21, delay: 0.8, path: 'c' },
-  { size: 22, top: '48%', left: '18%', duration: 23, delay: 3.5, path: 'a' },
-]
+  { size: 10, top: "12%", left: "8%", duration: 18, delay: 0, path: "a" },
+  { size: 18, top: "22%", left: "78%", duration: 22, delay: 2, path: "b" },
+  { size: 14, top: "68%", left: "12%", duration: 20, delay: 4, path: "c" },
+  { size: 26, top: "74%", left: "82%", duration: 24, delay: 1, path: "a" },
+  { size: 12, top: "40%", left: "6%", duration: 16, delay: 3, path: "b" },
+  { size: 20, top: "16%", left: "52%", duration: 26, delay: 5, path: "c" },
+  { size: 8, top: "58%", left: "90%", duration: 14, delay: 1.5, path: "a" },
+  { size: 16, top: "88%", left: "42%", duration: 19, delay: 2.5, path: "b" },
+  { size: 11, top: "34%", left: "88%", duration: 21, delay: 0.8, path: "c" },
+  { size: 22, top: "48%", left: "18%", duration: 23, delay: 3.5, path: "a" },
+];
 
 function App() {
   return (
@@ -41,8 +41,8 @@ function App() {
         />
         <h1 className="brand">Preen</h1>
         <p className="tagline">
-          Scrub sensitive details in your browser, then turn discharge notes
-          into something a patient can actually use.
+          Scrub away sensitive details in your browser. Transform that medical
+          jargon into something your patient can actually use.
         </p>
         <div className="actions">
           <a className="btn" href="#signin">
@@ -68,7 +68,7 @@ function App() {
         </div>
       </div>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

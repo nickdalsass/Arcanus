@@ -1,5 +1,5 @@
 function App() {
-  return <h1>Arcanus</h1>
+  return <h1>Preen</h1>
 }
 
 export default App

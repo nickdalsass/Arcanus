@@ -8,13 +8,22 @@ type Props = {
   onBack: () => void;
 };
 
+function modeFromHash(): Mode {
+  return window.location.hash.slice(1) === "signup" ? "signup" : "login";
+}
+
 function Auth({ onBack }: Props) {
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<Mode>(modeFromHash);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+  }
+
+  function setAuthMode(next: Mode) {
+    window.location.hash = next;
+    setMode(next);
   }
 
   const isLogin = mode === "login";
@@ -46,7 +55,7 @@ function Auth({ onBack }: Props) {
           role="tab"
           aria-selected={isLogin}
           className={isLogin ? "auth-tab active" : "auth-tab"}
-          onClick={() => setMode("login")}
+          onClick={() => setAuthMode("login")}
         >
           Log in
         </button>
@@ -55,7 +64,7 @@ function Auth({ onBack }: Props) {
           role="tab"
           aria-selected={!isLogin}
           className={!isLogin ? "auth-tab active" : "auth-tab"}
-          onClick={() => setMode("signup")}
+          onClick={() => setAuthMode("signup")}
         >
           Sign up
         </button>

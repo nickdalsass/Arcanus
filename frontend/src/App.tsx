@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { User } from 'lucide-react'
 import Auth from './Auth'
 
@@ -15,8 +15,31 @@ const bubbles = [
   { size: 22, top: '48%', left: '18%', duration: 23, delay: 3.5, path: 'a' },
 ]
 
+function viewFromHash(): 'home' | 'auth' {
+  const hash = window.location.hash.slice(1)
+  return hash === 'login' || hash === 'signup' ? 'auth' : 'home'
+}
+
 function App() {
-  const [view, setView] = useState<'home' | 'auth'>('home')
+  const [view, setView] = useState<'home' | 'auth'>(viewFromHash)
+
+  useEffect(() => {
+    function onHashChange() {
+      setView(viewFromHash())
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function goHome() {
+    window.location.hash = ''
+    setView('home')
+  }
+
+  function goAuth() {
+    window.location.hash = 'login'
+    setView('auth')
+  }
 
   return (
     <main className="page">
@@ -52,7 +75,7 @@ function App() {
             jargon into something your patient can actually use.
           </p>
           <div className="actions">
-            <button type="button" className="btn" onClick={() => setView('auth')}>
+            <button type="button" className="btn" onClick={goAuth}>
               <User className="icon-user" size={16} strokeWidth={2} aria-hidden />
               Log in
             </button>
@@ -62,7 +85,7 @@ function App() {
           </div>
         </div>
       ) : (
-        <Auth onBack={() => setView('home')} />
+        <Auth onBack={goHome} />
       )}
     </main>
   )

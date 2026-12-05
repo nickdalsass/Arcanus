@@ -1,17 +1,23 @@
+import { useState } from 'react'
+import { User } from 'lucide-react'
+import Auth from './Auth'
+
 const bubbles = [
-  { size: 10, top: "12%", left: "8%", duration: 18, delay: 0, path: "a" },
-  { size: 18, top: "22%", left: "78%", duration: 22, delay: 2, path: "b" },
-  { size: 14, top: "68%", left: "12%", duration: 20, delay: 4, path: "c" },
-  { size: 26, top: "74%", left: "82%", duration: 24, delay: 1, path: "a" },
-  { size: 12, top: "40%", left: "6%", duration: 16, delay: 3, path: "b" },
-  { size: 20, top: "16%", left: "52%", duration: 26, delay: 5, path: "c" },
-  { size: 8, top: "58%", left: "90%", duration: 14, delay: 1.5, path: "a" },
-  { size: 16, top: "88%", left: "42%", duration: 19, delay: 2.5, path: "b" },
-  { size: 11, top: "34%", left: "88%", duration: 21, delay: 0.8, path: "c" },
-  { size: 22, top: "48%", left: "18%", duration: 23, delay: 3.5, path: "a" },
-];
+  { size: 10, top: '12%', left: '8%', duration: 18, delay: 0, path: 'a' },
+  { size: 18, top: '22%', left: '78%', duration: 22, delay: 2, path: 'b' },
+  { size: 14, top: '68%', left: '12%', duration: 20, delay: 4, path: 'c' },
+  { size: 26, top: '74%', left: '82%', duration: 24, delay: 1, path: 'a' },
+  { size: 12, top: '40%', left: '6%', duration: 16, delay: 3, path: 'b' },
+  { size: 20, top: '16%', left: '52%', duration: 26, delay: 5, path: 'c' },
+  { size: 8, top: '58%', left: '90%', duration: 14, delay: 1.5, path: 'a' },
+  { size: 16, top: '88%', left: '42%', duration: 19, delay: 2.5, path: 'b' },
+  { size: 11, top: '34%', left: '88%', duration: 21, delay: 0.8, path: 'c' },
+  { size: 22, top: '48%', left: '18%', duration: 23, delay: 3.5, path: 'a' },
+]
 
 function App() {
+  const [view, setView] = useState<'home' | 'auth'>('home')
+
   return (
     <main className="page">
       <div className="bubbles" aria-hidden="true">
@@ -31,44 +37,35 @@ function App() {
         ))}
       </div>
 
-      <div className="hero">
-        <img
-          className="logo"
-          src="/preen-logo.png"
-          alt="Preen mascot: a chick doctor with soap"
-          width={419}
-          height={281}
-        />
-        <h1 className="brand">Preen</h1>
-        <p className="tagline">
-          Scrub away sensitive details in your browser. Transform that medical
-          jargon into something your patient can actually use.
-        </p>
-        <div className="actions">
-          <a className="btn" href="#signin">
-            <svg
-              className="icon-user"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="3.25" />
-              <path d="M6.5 19.5c0-3.2 2.5-5 5.5-5s5.5 1.8 5.5 5" />
-            </svg>
-            Sign in
-          </a>
-          <a className="btn btn-ghost" href="#about">
-            How it works
-          </a>
+      {view === 'home' ? (
+        <div className="hero">
+          <img
+            className="logo"
+            src="/preen-logo.png"
+            alt="Preen mascot: a chick doctor with soap"
+            width={419}
+            height={281}
+          />
+          <h1 className="brand">Preen</h1>
+          <p className="tagline">
+            Scrub away sensitive details in your browser. Transform that medical
+            jargon into something your patient can actually use.
+          </p>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => setView('auth')}>
+              <User className="icon-user" size={16} strokeWidth={2} aria-hidden />
+              Log in
+            </button>
+            <a className="btn btn-ghost" href="#about">
+              How it works
+            </a>
+          </div>
         </div>
-      </div>
+      ) : (
+        <Auth onBack={() => setView('home')} />
+      )}
     </main>
-  );
+  )
 }
 
-export default App;
+export default App

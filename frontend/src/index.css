@@ -1,4 +1,232 @@
+:root {
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --line: #ececec;
+  --soap: #3d8fd1;
+  --chick: #f2d15a;
+  --cross: #e03131;
+  --font-brand: "Bagel Display", Georgia, serif;
+  --font-body: "Figtree", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes drift-a {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(28px, -48px);
+  }
+  50% {
+    transform: translate(-18px, -96px);
+  }
+  75% {
+    transform: translate(36px, -52px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes drift-b {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-40px, -36px);
+  }
+  50% {
+    transform: translate(22px, -88px);
+  }
+  75% {
+    transform: translate(-28px, -40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes drift-c {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(48px, -64px) scale(1.08);
+  }
+  66% {
+    transform: translate(-32px, -120px) scale(0.94);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--soap) 35%, white);
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.95),
+    color-mix(in srgb, var(--soap) 22%, white) 55%,
+    color-mix(in srgb, var(--soap) 40%, white)
+  );
+  box-shadow: inset -2px -3px 6px color-mix(in srgb, var(--soap) 18%, transparent);
+  opacity: 0.7;
+  will-change: transform;
+}
+
+.bubble-a {
+  animation-name: drift-a;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.bubble-b {
+  animation-name: drift-b;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.bubble-c {
+  animation-name: drift-c;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.logo {
+  width: min(100%, 22rem);
+  height: auto;
+  border-radius: 1.35rem;
+  animation: rise 0.7s ease both, float 5s ease-in-out 0.7s infinite;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: clamp(4.25rem, 14vw, 6.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  animation: rise 0.7s ease 0.12s both;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 500;
+  animation: rise 0.7s ease 0.22s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+  animation: rise 0.7s ease 0.32s both;
+}
+
+.btn {
+  appearance: none;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--line);
+}
+
+.icon-user {
+  margin-right: 0.45rem;
+  vertical-align: -0.15rem;
 }
